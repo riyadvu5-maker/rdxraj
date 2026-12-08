@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # ===================================================================
-#  JB RAJ BR RANK GLORY BOT (Create  Invite  Accept  PK  In-Game)
+#  RG BR RANK GLORY BOT (Create  Invite  Accept  PK  In-Game)
 # ===================================================================
 import sys, asyncio, httpx, random, json, socket, struct, time, os, uuid
 import itertools, secrets, traceback, base64, collections, math
@@ -33,7 +33,7 @@ except ImportError:
 from message_ids import MESSAGE_ID_TO_NAME
 def _REX_nick(uid_str):
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return "JB RAJ" + str(uid_str)[-7:].translate(sup)
+    return "REX" + str(uid_str)[-7:].translate(sup)
 
 # === inline protobuf_patch ===
 import sys, types as _types
@@ -2175,9 +2175,9 @@ if 'guest_generator' not in sys.modules:
     _mod_guest_generator = _itypes.ModuleType('guest_generator')
     exec(compile('''# -*- coding: utf-8 -*-
 """
-JB RAJ BR RANK GLORY — Non-Active & Fast Guest Account Generator
-Integrated from Guest Generator reference for JB RAJ Web System.
-Default: 4 accounts, JB RAJ prefix, Non-Active mode.
+RG BR RANK GLORY — Non-Active & Fast Guest Account Generator
+Integrated from Guest Generator reference for RG Web System.
+Default: 4 accounts, REX prefix, Non-Active mode.
 """
 
 import hmac
@@ -2235,9 +2235,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "JB RAJ"
-    PASSWORD_PREFIX = "JB RAJ"
-    NICK_PREFIX = "JB RAJ"
+    BRAND = "RG"
+    PASSWORD_PREFIX = "REX"
+    NICK_PREFIX = "REX"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -2417,8 +2417,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "JB RAJ") -> str:
-    clean_pfx = (prefix or "JB RAJ").strip().rstrip("_")
+def generate_random_name(prefix: str = "REX") -> str:
+    clean_pfx = (prefix or "REX").strip().rstrip("_")
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
     suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(7)]).translate(sup)
     return f"{clean_pfx}{suffix}"
@@ -2824,7 +2824,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "JB RAJ",
+        prefix: str = "REX",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -3062,17 +3062,17 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "JB RAJ",
+        prefix: str = "REX",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
         """
-        Generate multiple accounts (Default: 4 accounts, JB RAJ prefix, Active mode).
+        Generate multiple accounts (Default: 4 accounts, REX prefix, Active mode).
         """
         results: List[Dict[str, Any]] = []
         if callback:
             mode_label = "Active" if active_mode else "Non-Active"
-            callback(f"🚀 Initializing JB RAJ {mode_label} Guest Generation ({count} accounts, Region: {region})...")
+            callback(f"🚀 Initializing RG {mode_label} Guest Generation ({count} accounts, Region: {region})...")
 
         for idx in range(1, count + 1):
             if callback:
@@ -3092,17 +3092,17 @@ class AccountGenerator:
                         callback(f"✅ [Account {idx}/{count}] Created: {retry_acc.get('name')} | UID: {retry_acc.get('uid')}")
 
         if callback:
-            callback(f"🎉 Generated {len(results)}/{count} JB RAJ accounts successfully.")
+            callback(f"🎉 Generated {len(results)}/{count} RG accounts successfully.")
         return results
 
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("  JB RAJ BR RANK GLORY — GUEST ACCOUNT GENERATOR")
+    print("  RG BR RANK GLORY — GUEST ACCOUNT GENERATOR")
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="JB RAJ", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="REX", callback=_print_cb)
     print(f"\\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
@@ -3316,7 +3316,7 @@ def bypass_human_reconnect_delay(attempt):
     if not (SAFE_PLAY_MODE and BYPASS_TIMING_JITTER): return min(attempt * 0.5, 2.0)
     return max(0.05, min(attempt * 0.5, 2.0) + random.uniform(-0.4, 0.7))
 
-# =========================== GUEST GEN (JB RAJ) ===========================
+# =========================== GUEST GEN (REX) ===========================
 GEN_uVer = "2018.4.12f1"
 GEN_GameVer = "1.132.21"
 GEN_ReleaseVer = "OB55"
@@ -3377,7 +3377,7 @@ def _gen_veraddr():
     return Ver, Ob, LoginBp
 
 
-GEN_NAME_PREFIX = "JB RAJ"        #  naye accounts is prefix se banenge
+GEN_NAME_PREFIX = "REX"        #  naye accounts is prefix se banenge
 
 
 def _gen_name():
@@ -3566,7 +3566,7 @@ def _gen_one_account(ver, ob, host):
     AccessTok, OpenId = _gen_accs(Uid, Pwd, ver)
 
     sfx = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
-    tag = GEN_NAME_PREFIX.strip().rstrip("_")   # "JB RAJ"
+    tag = GEN_NAME_PREFIX.strip().rstrip("_")   # "REX"
     candidates = [
         f"{tag}_{sfx}",      # REX1e47   direct ye (server accept karta hai)
         f"{tag}{sfx}",       # REX1e47   (fallback)
@@ -3791,7 +3791,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState):
             return
         t_str = datetime.now().strftime("%H:%M:%S")
-        print(f"{color}[{t_str}] [JB RAJ{tag}] {t}{Colors.RESET}", flush=True)
+        print(f"{color}[{t_str}] [RG{tag}] {t}{Colors.RESET}", flush=True)
     except Exception: pass
 
 def print_colored(t, c=Colors.WHITE):
@@ -4511,7 +4511,7 @@ def get_app_version(region: str = "ID") -> str:
     except Exception:
         return prof["default_client_version"]
 
-# ==================== BR RANKED PACKETS (match.txt / JB RAJ) ====================
+# ==================== BR RANKED PACKETS (match.txt / RG) ====================
 # ==================== BR RANKED PACKET CONSTANTS ====================
 _BRR_14_1 = "088B823F5EADA61E020101000000000000130002001100014F7328B60F0000004676251400000000000000000000000000000000000000ff00000000cacfa16d"
 _BRR_14_3 = (
@@ -7445,7 +7445,7 @@ def load_accounts():
 # =========================== MAIN ===========================
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, GEN_NAME_PREFIX
-    print_colored("JB RAJ BR RANK GLORY BOT")
+    print_colored("RG BR RANK GLORY BOT")
     loop = asyncio.get_running_loop()
 
     async def _ask(prompt: str) -> str:
@@ -7474,11 +7474,11 @@ async def main():
     print_info("Mode: BATTLE ROYALE ONLY")
     print_info(f"GLORY counter resumed: {GLORY_COUNT}")
 
-    #  accounts ensure - kam hain to JB RAJ guest banao
+    #  accounts ensure - kam hain to RG guest banao
     _accs = load_accounts()
     if len(_accs) < TEAM_BOTS:
         _need = TEAM_BOTS - len(_accs)
-        _pfx = await _ask("Bot naam prefix (khali = JB RAJ): ")
+        _pfx = await _ask("Bot naam prefix (khali = REX): ")
         if _pfx:
             GEN_NAME_PREFIX = _pfx if _pfx.endswith("_") else _pfx + "_"
         print_info(f"[GEN] accounts {len(_accs)}/{TEAM_BOTS} - {_need} naye {GEN_NAME_PREFIX}xxxx accounts ban rahe...")
